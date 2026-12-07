@@ -1,0 +1,12 @@
+[
+  { "id": 1, "title": "Funny Boy", "author": "Shyam Selvadurai", "genre": "Fiction", "year": 1994, "available": true },
+  { "id": 2, "title": "Anil's Ghost", "author": "Michael Ondaatje", "genre": "Fiction", "year": 2000, "available": false },
+  { "id": 3, "title": "Reef", "author": "Romesh Gunesekera", "genre": "Fiction", "year": 1994, "available": true },
+  { "id": 4, "title": "Chinaman", "author": "Shehan Karunatilaka", "genre": "Fiction", "year": 2010, "available": true },
+  { "id": 5, "title": "Madol Doova", "author": "Martin Wickramasinghe", "genre": "Adventure", "year": 1947, "available": false },
+  { "id": 6, "title": "Pride and Prejudice", "author": "Jane Austen", "genre": "Romance", "year": 1813, "available": true },
+  { "id": 7, "title": "To Kill a Mockingbird", "author": "Harper Lee", "genre": "Fiction", "year": 1960, "available": true },
+  { "id": 8, "title": "1984", "author": "George Orwell", "genre": "Dystopian", "year": 1949, "available": false },
+  { "id": 9, "title": "The Hobbit", "author": "J.R.R. Tolkien", "genre": "Fantasy", "year": 1937, "available": true },
+  { "id": 10, "title": "Clean Code", "author": "Robert C. Martin", "genre": "Technology", "year": 2008, "available": true }
+]
