@@ -5,8 +5,8 @@ function Layout() {
     <>
       <header>
         <nav aria-label="Main navigation">
-          <NavLink to="/">Home</NavLink> | <NavLink to="/books">Books</NavLink>
-        </nav>
+          <NavLink to="/">Home</NavLink> 
+           <NavLink to="/books">Books</NavLink>     </nav>
       </header>
       <main>
         <Outlet />

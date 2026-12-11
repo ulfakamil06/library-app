@@ -22,11 +22,16 @@ function BookListPage() {
   return (
     <section>
       <h1>Library Books</h1>
-      <ul>
+      <ul className="book-grid">
         {books.map((book) => (
-          <li key={book.id}>
-            <Link to={`/books/${book.id}`}>{book.title}</Link> by {book.author} (
-            {book.available ? 'Available' : 'Borrowed'})
+          <li key={book.id} className="book-card">
+            <h2>
+              <Link to={`/books/${book.id}`}>{book.title}</Link>
+            </h2>
+            <p>{book.author}</p>
+            <span className={`badge ${book.available ? 'available' : 'borrowed'}`}>
+              {book.available ? 'Available' : 'Borrowed'}
+            </span>
           </li>
         ))}
       </ul>

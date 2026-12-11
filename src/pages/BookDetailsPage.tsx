@@ -28,15 +28,21 @@ function BookDetailsPage() {
   }
 
   return (
-    <article>
+    <article className="book-detail">
       <h1>{book.title}</h1>
       <p>Author: {book.author}</p>
       <p>Genre: {book.genre}</p>
       <p>Year: {book.year}</p>
-      <p>Status: {book.available ? 'Available' : 'Borrowed'}</p>
-      <Link to="/books">Back to all books</Link>
+      <p>
+        Status:{' '}
+        <span className={`badge ${book.available ? 'available' : 'borrowed'}`}>
+          {book.available ? 'Available' : 'Borrowed'}
+        </span>
+      </p>
+      <Link to="/books" className="button-link">
+        Back to all books
+      </Link>
     </article>
   )
 }
-
 export default BookDetailsPage
