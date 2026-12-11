@@ -1,34 +1,22 @@
-import { useEffect, useState } from 'react'
-import { getBooks } from './services/bookService'
-import type { Book } from './types/Book'
+import { HashRouter, Route, Routes } from 'react-router-dom'
+import Layout from './components/Layout'
+import HomePage from './pages/HomePage'
+import BookListPage from './pages/BookListPage'
+import BookDetailsPage from './pages/BookDetailsPage'
+import NotFoundPage from './pages/NotFoundPage'
 
 function App() {
-  const [books, setBooks] = useState<Book[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
-
-  useEffect(() => {
-    getBooks()
-      .then(setBooks)
-      .catch(() => setError('Could not load books. Please try again.'))
-      .finally(() => setLoading(false))
-  }, [])
-
-  if (loading) return <p>Loading books...</p>
-  if (error) return <p role="alert">{error}</p>
-  if (books.length === 0) return <p>No books found.</p>
-
   return (
-    <main>
-      <h1>Library Books</h1>
-      <ul>
-        {books.map((book) => (
-          <li key={book.id}>
-            {book.title} by {book.author} ({book.available ? 'Available' : 'Borrowed'})
-          </li>
-        ))}
-      </ul>
-    </main>
+    <HashRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/books" element={<BookListPage />} />
+          <Route path="/books/:id" element={<BookDetailsPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </HashRouter>
   )
 }
 
