@@ -1,19 +1,16 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { getBooks } from '../services/bookService'
-import type { Book } from '../types/Book'
+import { useBookStore } from '../store/useBookStore'
 
 function BookListPage() {
-  const [books, setBooks] = useState<Book[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
+  const books = useBookStore((state) => state.books)
+  const loading = useBookStore((state) => state.loading)
+  const error = useBookStore((state) => state.error)
+  const fetchBooks = useBookStore((state) => state.fetchBooks)
 
   useEffect(() => {
-    getBooks()
-      .then(setBooks)
-      .catch(() => setError('Could not load books. Please try again.'))
-      .finally(() => setLoading(false))
-  }, [])
+    fetchBooks()
+  }, [fetchBooks])
 
   if (loading) return <p>Loading books...</p>
   if (error) return <p role="alert">{error}</p>
