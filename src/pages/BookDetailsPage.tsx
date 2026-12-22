@@ -62,6 +62,9 @@ function BookDetailsPage() {
         <Link to="/books" className="button-link">
           Back to all books
         </Link>
+        <Link to={`/books/${book.id}/edit`} className="button-link">
+          Edit book
+        </Link>
         {!confirming && (
           <button
             type="button"
