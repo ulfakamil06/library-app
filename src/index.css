@@ -192,3 +192,52 @@ footer {
 .confirm-box p {
   margin: 0;
 }
+.button.primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.button.primary:hover {
+  background: var(--primary-dark);
+}
+
+.book-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-width: 500px;
+  background: var(--card);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.book-form label {
+  font-weight: 600;
+  margin-top: 0.6rem;
+}
+
+.book-form input[type="text"],
+.book-form input[type="number"] {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #cbbfb3;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.book-form input:focus-visible {
+  outline: 3px solid #f0a500;
+  outline-offset: 1px;
+}
+
+.book-form .checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 400;
+}
+
+.book-form button {
+  margin-top: 1rem;
+  align-self: flex-start;
+}

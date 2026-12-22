@@ -1,12 +1,18 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet } from "react-router-dom";
 
 function Layout() {
   return (
     <>
       <header>
         <nav aria-label="Main navigation">
-          <NavLink to="/">Home</NavLink> 
-           <NavLink to="/books">Books</NavLink>     </nav>
+          <NavLink to="/" end>
+            Home
+          </NavLink>
+          <NavLink to="/books" end>
+            Books
+          </NavLink>
+          <NavLink to="/books/new">Add book</NavLink>
+        </nav>
       </header>
       <main>
         <Outlet />
@@ -15,7 +21,7 @@ function Layout() {
         <p>Library Book Lending</p>
       </footer>
     </>
-  )
+  );
 }
 
-export default Layout
+export default Layout;
