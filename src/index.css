@@ -251,12 +251,6 @@ footer {
   border-color: var(--red);
 }
 
-.field-error {
-  color: var(--red);
-  font-size: 0.9rem;
-  margin: 0;
-}
-
 .book-form input[aria-invalid="true"] {
   border-color: var(--red);
 }
