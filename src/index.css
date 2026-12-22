@@ -260,3 +260,10 @@ footer {
 .book-form input[aria-invalid="true"] {
   border-color: var(--red);
 }
+.notice {
+  background: #fff6e0;
+  border-left: 4px solid #f0a500;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin: 0 0 1.5rem;
+}
