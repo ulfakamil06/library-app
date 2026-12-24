@@ -1,5 +1,6 @@
 import { HashRouter, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
+import ProtectedRoute from "./components/ProtectedRoute";
 import HomePage from "./pages/HomePage";
 import BookListPage from "./pages/BookListPage";
 import BookDetailsPage from "./pages/BookDetailsPage";
@@ -15,10 +16,14 @@ function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/books" element={<BookListPage />} />
-          <Route path="/books/new" element={<AddBookPage />} />
           <Route path="/books/:id" element={<BookDetailsPage />} />
-          <Route path="/books/:id/edit" element={<EditBookPage />} />
           <Route path="/login" element={<LoginPage />} />
+
+          <Route element={<ProtectedRoute />}>
+            <Route path="/books/new" element={<AddBookPage />} />
+            <Route path="/books/:id/edit" element={<EditBookPage />} />
+          </Route>
+
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

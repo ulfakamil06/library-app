@@ -260,3 +260,22 @@ footer {
   border-radius: 6px;
   margin: 0 0 1.5rem;
 }
+
+.nav-user {
+  color: #fff;
+  margin-left: auto;
+}
+
+.nav-button {
+  background: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  padding: 0.35rem 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-button:hover {
+  background: var(--primary-dark);
+}
