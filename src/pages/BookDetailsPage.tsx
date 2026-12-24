@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useBookStore } from "../store/useBookStore";
+import { useAuthStore } from "../store/useAuthStore";
 
 function BookDetailsPage() {
   const { id } = useParams();
@@ -10,6 +11,7 @@ function BookDetailsPage() {
   const error = useBookStore((state) => state.error);
   const fetchBooks = useBookStore((state) => state.fetchBooks);
   const removeBook = useBookStore((state) => state.removeBook);
+  const token = useAuthStore((state) => state.token);
 
   const [confirming, setConfirming] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -62,17 +64,21 @@ function BookDetailsPage() {
         <Link to="/books" className="button-link">
           Back to all books
         </Link>
-        <Link to={`/books/${book.id}/edit`} className="button-link">
-          Edit book
-        </Link>
-        {!confirming && (
-          <button
-            type="button"
-            className="button danger"
-            onClick={() => setConfirming(true)}
-          >
-            Delete book
-          </button>
+        {token && (
+          <>
+            <Link to={`/books/${book.id}/edit`} className="button-link">
+              Edit book
+            </Link>
+            {!confirming && (
+              <button
+                type="button"
+                className="button danger"
+                onClick={() => setConfirming(true)}
+              >
+                Delete book
+              </button>
+            )}
+          </>
         )}
       </div>
 
