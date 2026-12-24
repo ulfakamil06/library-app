@@ -192,6 +192,7 @@ footer {
 .confirm-box p {
   margin: 0;
 }
+
 .button.primary {
   background: var(--primary);
   color: #fff;
@@ -218,7 +219,8 @@ footer {
 }
 
 .book-form input[type="text"],
-.book-form input[type="number"] {
+.book-form input[type="number"],
+.book-form input[type="password"] {
   padding: 0.6rem 0.75rem;
   border: 1px solid #cbbfb3;
   border-radius: 8px;
