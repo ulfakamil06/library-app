@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { useBookStore } from "../store/useBookStore";
 import { useAuthStore } from "../store/useAuthStore";
 import StatusBadge from "../components/StatusBadge";
+import StatusMessage from "../components/StatusMessage";
 
 function BookDetailsPage() {
   const { id } = useParams();
@@ -37,13 +38,17 @@ function BookDetailsPage() {
     }
   }
 
-  if (loading) return <p>Loading book...</p>;
-  if (error) return <p role="alert">{error}</p>;
+  if (loading)
+    return <StatusMessage type="loading">Loading book...</StatusMessage>;
+  if (error) return <StatusMessage type="error">{error}</StatusMessage>;
   if (!book) {
     return (
       <section>
         <h1>Book not found</h1>
-        <Link to="/books">Back to all books</Link>
+        <StatusMessage>
+          This book may have been deleted.{" "}
+          <Link to="/books">Back to all books</Link>
+        </StatusMessage>
       </section>
     );
   }
@@ -110,7 +115,7 @@ function BookDetailsPage() {
         </div>
       )}
 
-      {deleteError && <p role="alert">{deleteError}</p>}
+      {deleteError && <StatusMessage type="error">{deleteError}</StatusMessage>}
     </article>
   );
 }

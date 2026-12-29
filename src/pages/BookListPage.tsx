@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import BookCard from "../components/BookCard";
 import { useBookStore } from "../store/useBookStore";
+import StatusMessage from "../components/StatusMessage";
 
 function BookListPage() {
   const books = useBookStore((state) => state.books);
@@ -12,9 +13,10 @@ function BookListPage() {
     fetchBooks();
   }, [fetchBooks]);
 
-  if (loading) return <p>Loading books...</p>;
-  if (error) return <p role="alert">{error}</p>;
-  if (books.length === 0) return <p>No books found.</p>;
+  if (loading)
+    return <StatusMessage type="loading">Loading books...</StatusMessage>;
+  if (error) return <StatusMessage type="error">{error}</StatusMessage>;
+  if (books.length === 0) return <StatusMessage>No books found.</StatusMessage>;
 
   return (
     <section>
