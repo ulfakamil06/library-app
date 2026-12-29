@@ -143,6 +143,11 @@ footer {
 @media (max-width: 600px) {
   nav {
     gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .nav-user {
+    margin-left: 0;
   }
 
   main {
