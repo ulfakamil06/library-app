@@ -4,6 +4,7 @@ import { useBookStore } from "../store/useBookStore";
 import { useAuthStore } from "../store/useAuthStore";
 import StatusBadge from "../components/StatusBadge";
 import StatusMessage from "../components/StatusMessage";
+import ConfirmBox from "../components/ConfirmBox";
 
 function BookDetailsPage() {
   const { id } = useParams();
@@ -86,33 +87,14 @@ function BookDetailsPage() {
       </div>
 
       {confirming && (
-        <div
-          className="confirm-box"
-          role="alertdialog"
-          aria-labelledby="confirm-text"
-        >
-          <p id="confirm-text">
-            Are you sure you want to delete "{book.title}"?
-          </p>
-          <div className="actions">
-            <button
-              type="button"
-              className="button danger"
-              onClick={handleDelete}
-              disabled={deleting}
-            >
-              {deleting ? "Deleting..." : "Yes, delete"}
-            </button>
-            <button
-              type="button"
-              className="button secondary"
-              onClick={() => setConfirming(false)}
-              disabled={deleting}
-            >
-              Cancel
-            </button>
-          </div>
-        </div>
+        <ConfirmBox
+          message={`Are you sure you want to delete "${book.title}"?`}
+          confirmLabel="Yes, delete"
+          busyLabel="Deleting..."
+          busy={deleting}
+          onConfirm={handleDelete}
+          onCancel={() => setConfirming(false)}
+        />
       )}
 
       {deleteError && <StatusMessage type="error">{deleteError}</StatusMessage>}
