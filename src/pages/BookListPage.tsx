@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
+import BookCard from "../components/BookCard";
 import { useBookStore } from "../store/useBookStore";
 
 function BookListPage() {
@@ -25,17 +25,7 @@ function BookListPage() {
       </p>
       <ul className="book-grid">
         {books.map((book) => (
-          <li key={book.id} className="book-card">
-            <h2>
-              <Link to={`/books/${book.id}`}>{book.title}</Link>
-            </h2>
-            <p>{book.author}</p>
-            <span
-              className={`badge ${book.available ? "available" : "borrowed"}`}
-            >
-              {book.available ? "Available" : "Borrowed"}
-            </span>
-          </li>
+          <BookCard key={book.id} book={book} />
         ))}
       </ul>
     </section>

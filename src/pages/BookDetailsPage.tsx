@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useBookStore } from "../store/useBookStore";
 import { useAuthStore } from "../store/useAuthStore";
+import StatusBadge from "../components/StatusBadge";
 
 function BookDetailsPage() {
   const { id } = useParams();
@@ -54,10 +55,7 @@ function BookDetailsPage() {
       <p>Genre: {book.genre}</p>
       <p>Year: {book.year}</p>
       <p>
-        Status:{" "}
-        <span className={`badge ${book.available ? "available" : "borrowed"}`}>
-          {book.available ? "Available" : "Borrowed"}
-        </span>
+        Status: <StatusBadge available={book.available} />
       </p>
 
       <div className="actions">
